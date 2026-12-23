@@ -5,7 +5,6 @@ def df(x): return 2*x
 
 exact = np.sqrt(2)
 
-# 1. x0 = 1.5, 2 итерации
 x = 1.5
 for k in range(1, 3):
     x = x - f(x) / df(x)
@@ -16,13 +15,12 @@ rel_err = abs_err / exact
 print(f"Точное значение sqrt(2) = {exact:.8f}")
 print(f"Абсолютная погрешность: {abs_err:.8f}, Относительная: {rel_err:.8f}\n")
 
-# 2. x0 = 0.1, 2 итерации
 x_bad = 0.1
 for k in range(1, 3):
     x_bad = x_bad - f(x_bad) / df(x_bad)
     print(f"[x0=0.1] Итерация {k}: x_{k} = {x_bad:.8f}")
 
-# 4. Округление до 4 знаков после запятой на каждой итерации
+
 x_round = 1.5
 print("\nС округлением до 4 знаков:")
 for k in range(1, 3):
